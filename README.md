@@ -313,8 +313,8 @@ HStore - интернет магазин цифровых видеоигр. Ма
 
 | Поле | Тип данных | Ограничения | Назначение |
 |---|---|---|---|
-| Game_ID | INT | PRIMARY KEY, FOREIGN KEY | ID игры |
-| Discount_ID | INT | PRIMARY KEY, FOREIGN KEY | ID скидки |
+| Game_ID | INT | Часть составного PRIMARY KEY, FOREIGN KEY | ID игры |
+| Discount_ID | INT | Часть составного PRIMARY KEY, FOREIGN KEY | ID скидки |
 
 **Правила:**
 - `Game_ID` ссылается на `Games(Game_ID)`
