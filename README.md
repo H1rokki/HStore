@@ -1,2 +1,2 @@
 # HStore
-Database project for HStore - digital video game sales and supply management
+Проект базы данных для HStore - цифровые продажи видеоигр и управление поставками
