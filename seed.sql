@@ -87,29 +87,6 @@ INSERT INTO Genres (Genre_Name)
 VALUES
 ('Action'),
 ('Adventure'),
-('RPG'),
-('Open World'),
-('Shooter'),
-('Survival Horror'),
-('Horror'),
-('Stealth'),
-('Fantasy'),
-('Science Fiction'),
-('Third-Person'),
-('First-Person'),
-('Soulslike'),
-('Platformer'),
-('Puzzle'),
-('Racing'),
-('Simulation'),
-('Historical'),
-('Drama'),
-('Crime');
-
-INSERT INTO Genres (Genre_Name)
-VALUES
-('Action'),
-('Adventure'),
 ('Action-adventure'),
 ('RPG'),
 ('Open World'),
