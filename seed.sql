@@ -465,29 +465,28 @@ FROM (VALUES
 JOIN Games g ON g.Title = v.Title AND g.Platform = v.Platform
 JOIN Discounts d ON d.Discount_Name = v.Discount_Name;
 
-INSERT INTO Game_Price_History (Game_ID, Old_Price, New_Price, Changed_At)
-SELECT g.Game_ID, v.Old_Price, v.New_Price, v.Changed_At
+INSERT INTO Game_Price_History (Game_ID, Price, Changed_At)
+SELECT g.Game_ID, v.Price, v.Changed_At
 FROM (VALUES
-    ('Grand Theft Auto V', 'Steam', 1999.00, 1499.00, '2026-02-01 10:00:00'::TIMESTAMP),
-    ('Red Dead Redemption 2', 'Steam', 2499.00, 1799.00, '2026-02-05 12:00:00'::TIMESTAMP),
-    ('God of War', 'PlayStation', 3999.00, 2999.00, '2026-02-10 14:00:00'::TIMESTAMP),
-    ('God of War Ragnarök', 'Steam', 3999.00, 3199.00, '2026-02-15 16:00:00'::TIMESTAMP),
-    ('The Last of Us Part I', 'PlayStation', 3999.00, 2799.00, '2026-02-20 11:00:00'::TIMESTAMP),
-    ('The Last of Us Part II Remastered', 'PlayStation', 4499.00, 3499.00, '2026-02-25 13:00:00'::TIMESTAMP),
-    ('Resident Evil 4', 'Steam', 2499.00, 1799.00, '2026-03-01 15:00:00'::TIMESTAMP),
-    ('Resident Evil Requiem', 'Steam', 4999.00, 4499.00, '2026-03-05 17:00:00'::TIMESTAMP),
-    ('Resident Evil Village', 'PlayStation', 2999.00, 1999.00, '2026-03-10 10:30:00'::TIMESTAMP),
-    ('Resident Evil 7: Biohazard', 'Steam', 1499.00, 999.00, '2026-03-15 12:30:00'::TIMESTAMP),
-    ('Black Myth: Wukong', 'Steam', 3999.00, 3299.00, '2026-03-20 14:30:00'::TIMESTAMP),
-    ('Marvel''s Spider-Man Remastered', 'Steam', 2999.00, 2199.00, '2026-03-25 16:30:00'::TIMESTAMP),
-    ('Marvel''s Spider-Man 2', 'PlayStation', 4999.00, 3999.00, '2026-04-01 11:00:00'::TIMESTAMP),
-    ('Marvel''s Spider-Man: Miles Morales', 'Steam', 1999.00, 1399.00, '2026-04-05 13:00:00'::TIMESTAMP),
-    ('Silent Hill 2', 'PlayStation', 3999.00, 3199.00, '2026-04-10 15:00:00'::TIMESTAMP),
-    ('Silent Hill f', 'Steam', 3999.00, 3499.00, '2026-04-15 17:00:00'::TIMESTAMP),
-    ('Pragmata', 'PlayStation', 4999.00, 4499.00, '2026-04-20 10:00:00'::TIMESTAMP),
-    ('Tomb Raider (2013)', 'Steam', 999.00, 499.00, '2026-04-25 12:00:00'::TIMESTAMP),
-    ('Rise of the Tomb Raider', 'Steam', 1499.00, 899.00, '2026-05-01 14:00:00'::TIMESTAMP),
-    ('Shadow of the Tomb Raider', 'PlayStation', 2999.00, 1999.00, '2026-05-05 16:00:00'::TIMESTAMP)
-) AS v(Title, Platform, Old_Price, New_Price, Changed_At)
+    ('Grand Theft Auto V', 'Steam', 1499.00, '2026-02-01 10:00:00'::TIMESTAMP),
+    ('Red Dead Redemption 2', 'Steam', 1799.00, '2026-02-05 12:00:00'::TIMESTAMP),
+    ('God of War', 'PlayStation', 2999.00, '2026-02-10 14:00:00'::TIMESTAMP),
+    ('God of War Ragnarök', 'Steam', 3199.00, '2026-02-15 16:00:00'::TIMESTAMP),
+    ('The Last of Us Part I', 'PlayStation', 2799.00, '2026-02-20 11:00:00'::TIMESTAMP),
+    ('The Last of Us Part II Remastered', 'PlayStation', 3499.00, '2026-02-25 13:00:00'::TIMESTAMP),
+    ('Resident Evil 4', 'Steam', 1799.00, '2026-03-01 15:00:00'::TIMESTAMP),
+    ('Resident Evil Requiem', 'Steam', 4499.00, '2026-03-05 17:00:00'::TIMESTAMP),
+    ('Resident Evil Village', 'PlayStation', 1999.00, '2026-03-10 10:30:00'::TIMESTAMP),
+    ('Resident Evil 7: Biohazard', 'Steam', 999.00, '2026-03-15 12:30:00'::TIMESTAMP),
+    ('Black Myth: Wukong', 'Steam', 3299.00, '2026-03-20 14:30:00'::TIMESTAMP),
+    ('Marvel''s Spider-Man Remastered', 'Steam', 2199.00, '2026-03-25 16:30:00'::TIMESTAMP),
+    ('Marvel''s Spider-Man 2', 'PlayStation', 3999.00, '2026-04-01 11:00:00'::TIMESTAMP),
+    ('Marvel''s Spider-Man: Miles Morales', 'Steam', 1399.00, '2026-04-05 13:00:00'::TIMESTAMP),
+    ('Silent Hill 2', 'PlayStation', 3199.00, '2026-04-10 15:00:00'::TIMESTAMP),
+    ('Silent Hill f', 'Steam', 3499.00, '2026-04-15 17:00:00'::TIMESTAMP),
+    ('Pragmata', 'PlayStation', 4499.00, '2026-04-20 10:00:00'::TIMESTAMP),
+    ('Tomb Raider (2013)', 'Steam', 499.00, '2026-04-25 12:00:00'::TIMESTAMP),
+    ('Rise of the Tomb Raider', 'Steam', 899.00, '2026-05-01 14:00:00'::TIMESTAMP),
+    ('Shadow of the Tomb Raider', 'PlayStation', 1999.00, '2026-05-05 16:00:00'::TIMESTAMP)
+) AS v(Title, Platform, Price, Changed_At)
 JOIN Games g ON g.Title = v.Title AND g.Platform = v.Platform;
-
