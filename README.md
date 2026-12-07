@@ -387,3 +387,138 @@ HStore - интернет магазин цифровых видеоигр. Ма
 - `Orders` — даты создания заказов и их статусы
 
 С помощью этих таблиц можно определить количество проданных копий каждой игры и рассчитать выручку за выбранный период. При расчёте учитываются только выполненные заказы
+
+## ER-диаграмма базы данных
+```mermaid
+erDiagram
+    Employees {
+        SERIAL Employee_ID PK
+        VARCHAR First_Name
+        VARCHAR Last_Name
+        VARCHAR Phone
+        VARCHAR Password_Hash
+        VARCHAR Role
+        BOOLEAN Is_Active
+    }
+
+    Customers {
+        SERIAL Customer_ID PK
+        VARCHAR First_Name
+        VARCHAR Last_Name
+        VARCHAR Phone
+        VARCHAR Password_Hash
+        BOOLEAN Phone_Verified
+        DATE Registration_Date
+        BOOLEAN Is_Active
+    }
+
+    Games {
+        SERIAL Game_ID PK
+        VARCHAR Title
+        VARCHAR Platform
+        NUMERIC Price
+        DATE Release_Date
+        VARCHAR Cover_URL
+        BOOLEAN Is_Active
+    }
+
+    Genres {
+        SERIAL Genre_ID PK
+        VARCHAR Genre_Name
+    }
+
+    Game_Genres {
+        INT Game_ID PK, FK
+        INT Genre_ID PK, FK
+    }
+
+    Orders {
+        SERIAL Order_ID PK
+        INT Customer_ID FK
+        INT Employee_ID FK
+        TIMESTAMP Created_At
+        VARCHAR Status
+        NUMERIC Total_Amount
+    }
+
+    Order_Items {
+        SERIAL Order_Item_ID PK
+        INT Order_ID FK
+        INT Game_ID FK
+        INT Quantity
+        NUMERIC Unit_Price
+    }
+
+    Payments {
+        SERIAL Payment_ID PK
+        INT Order_ID FK
+        NUMERIC Amount
+        TIMESTAMP Payment_Date
+        VARCHAR Status
+        VARCHAR Payment_Method
+    }
+
+    Game_Keys {
+        SERIAL Key_ID PK
+        INT Game_ID FK
+        INT Order_Item_ID FK
+        VARCHAR Key_Value
+        VARCHAR Status
+    }
+
+    Suppliers {
+        SERIAL Supplier_ID PK
+        VARCHAR Company_Name
+        VARCHAR Phone
+        VARCHAR Country
+    }
+
+    Deliveries {
+        SERIAL Delivery_ID PK
+        INT Supplier_ID FK
+        TIMESTAMP Delivery_Date
+    }
+
+    Delivery_Items {
+        SERIAL Delivery_Item_ID PK
+        INT Delivery_ID FK
+        INT Game_ID FK
+        INT Quantity
+    }
+
+    Discounts {
+        SERIAL Discount_ID PK
+        VARCHAR Discount_Name
+        NUMERIC Discount_Percent
+        VARCHAR Promo_Code
+        BOOLEAN Is_Used
+    }
+
+    Game_Discounts {
+        INT Game_ID PK, FK
+        INT Discount_ID PK, FK
+    }
+
+    Game_Price_History {
+        SERIAL Price_History_ID PK
+        INT Game_ID FK
+        NUMERIC Price
+        TIMESTAMP Changed_At
+    }
+
+    Employees ||--o{ Orders : processes
+    Customers ||--o{ Orders : places
+    Orders ||--|{ Order_Items : contains
+    Games ||--o{ Order_Items : included_in
+    Orders ||--o{ Payments : has
+    Games ||--o{ Game_Keys : has
+    Order_Items ||--o{ Game_Keys : receives
+    Suppliers ||--o{ Deliveries : supplies
+    Deliveries ||--|{ Delivery_Items : contains
+    Games ||--o{ Delivery_Items : delivered
+    Games ||--o{ Game_Price_History : has
+    Games ||--o{ Game_Genres : has
+    Genres ||--o{ Game_Genres : classifies
+    Games ||--o{ Game_Discounts : has
+    Discounts ||--o{ Game_Discounts : applies
+```
