@@ -385,34 +385,41 @@ SELECT
     TIMESTAMP '2026-03-01 10:00:00' + (Supplier_ID - 1) * INTERVAL '1 day'
 FROM Suppliers;
 
+WITH delivery_data AS (
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY Delivery_ID) AS num,
+        Delivery_ID
+    FROM Deliveries
+),
+game_data AS (
+    SELECT *
+    FROM (VALUES
+        (1,'Grand Theft Auto V','Steam',50),
+        (2,'Red Dead Redemption 2','Steam',40),
+        (3,'God of War','PlayStation',35),
+        (4,'God of War Ragnarök','Steam',30),
+        (5,'The Last of Us Part I','PlayStation',25),
+        (6,'The Last of Us Part II Remastered','PlayStation',20),
+        (7,'Resident Evil 4','Steam',45),
+        (8,'Resident Evil Requiem','Steam',15),
+        (9,'Resident Evil Village','PlayStation',35),
+        (10,'Resident Evil 7: Biohazard','Steam',40),
+        (11,'Black Myth: Wukong','Steam',20),
+        (12,'Marvel''s Spider-Man Remastered','Steam',30),
+        (13,'Marvel''s Spider-Man 2','PlayStation',25),
+        (14,'Marvel''s Spider-Man: Miles Morales','Steam',35),
+        (15,'Silent Hill 2','PlayStation',20),
+        (16,'Silent Hill f','Steam',15),
+        (17,'Pragmata','PlayStation',20),
+        (18,'Tomb Raider (2013)','Steam',50),
+        (19,'Rise of the Tomb Raider','Steam',40),
+        (20,'Shadow of the Tomb Raider','PlayStation',30)
+    ) AS v(num, Title, Platform, Quantity)
+)
 INSERT INTO Delivery_Items (Delivery_ID, Game_ID, Quantity)
-SELECT
-    d.Delivery_ID,
-    g.Game_ID,
-    v.Quantity
-FROM (VALUES
-    (1, 'Grand Theft Auto V', 'Steam', 50),
-    (2, 'Red Dead Redemption 2', 'Steam', 40),
-    (3, 'God of War', 'PlayStation', 35),
-    (4, 'God of War Ragnarök', 'Steam', 30),
-    (5, 'The Last of Us Part I', 'PlayStation', 25),
-    (6, 'The Last of Us Part II Remastered', 'PlayStation', 20),
-    (7, 'Resident Evil 4', 'Steam', 45),
-    (8, 'Resident Evil Requiem', 'Steam', 15),
-    (9, 'Resident Evil Village', 'PlayStation', 35),
-    (10, 'Resident Evil 7: Biohazard', 'Steam', 40),
-    (11, 'Black Myth: Wukong', 'Steam', 20),
-    (12, 'Marvel''s Spider-Man Remastered', 'Steam', 30),
-    (13, 'Marvel''s Spider-Man 2', 'PlayStation', 25),
-    (14, 'Marvel''s Spider-Man: Miles Morales', 'Steam', 35),
-    (15, 'Silent Hill 2', 'PlayStation', 20),
-    (16, 'Silent Hill f', 'Steam', 15),
-    (17, 'Pragmata', 'PlayStation', 20),
-    (18, 'Tomb Raider (2013)', 'Steam', 50),
-    (19, 'Rise of the Tomb Raider', 'Steam', 40),
-    (20, 'Shadow of the Tomb Raider', 'PlayStation', 30)
-) AS v(Delivery_ID, Title, Platform, Quantity)
-JOIN Deliveries d ON d.Delivery_ID = v.Delivery_ID
+SELECT d.Delivery_ID, g.Game_ID, v.Quantity
+FROM game_data v
+JOIN delivery_data d ON d.num = v.num
 JOIN Games g ON g.Title = v.Title AND g.Platform = v.Platform;
 
 INSERT INTO Discounts (Discount_Name, Discount_Percent, Promo_Code, Is_Used)
