@@ -506,13 +506,13 @@ erDiagram
         TIMESTAMP Changed_At
     }
 
-    Employees ||--o{ Orders : processes
+    Employees o|--o{ Orders : processes
     Customers ||--o{ Orders : places
     Orders ||--|{ Order_Items : contains
     Games ||--o{ Order_Items : included_in
     Orders ||--o{ Payments : has
     Games ||--o{ Game_Keys : has
-    Order_Items ||--o{ Game_Keys : receives
+    Order_Items o|--o{ Game_Keys : receives
     Suppliers ||--o{ Deliveries : supplies
     Deliveries ||--|{ Delivery_Items : contains
     Games ||--o{ Delivery_Items : delivered
@@ -522,3 +522,64 @@ erDiagram
     Games ||--o{ Game_Discounts : has
     Discounts ||--o{ Game_Discounts : applies
 ```
+
+## Тестовый период отчёта 
+SELECT Order_ID, Created_At, Status, Total_Amount
+FROM Orders
+WHERE Status = 'Выполнен'
+  AND Created_At >= TIMESTAMP '2026-03-10 14:25:00'
+  AND Created_At < TIMESTAMP '2026-03-20 14:05:00'
+ORDER BY Created_At;
+
+Заказ №21 - включён в отчёт
+Заказ №40 - исключён из отчёта
+
+
+## Порядок запуска скриптов
+
+1. Создать базу данных HStore в PostgreSQL
+2. Выполнить `schema.sql` для создания таблиц и ограничений
+3. Выполнить `seed.sql` для заполнения таблиц тестовыми данными
+4. Выполнить SQL-запросы для проверки количества записей и ограничений
+5. Выполнить запрос отчёта за указанный тестовый период
+
+## Количество записей в таблицах
+
+| Таблица | Количество записей |
+|---|---:|
+| Employees | 20 |
+| Customers | 20 |
+| Games | 40 |
+| Genres | 20 |
+| Game_Genres | 120 |
+| Orders | 20 |
+| Order_Items | 27 |
+| Payments | 20 |
+| Game_Keys | 22 |
+| Suppliers | 20 |
+| Deliveries | 20 |
+| Delivery_Items | 20 |
+| Discounts | 20 |
+| Game_Discounts | 20 |
+| Game_Price_History | 20 |
+
+
+## Проверка ограничений
+
+### Тест 1. Проданный ключ без позиции заказа
+
+```sql
+INSERT INTO Game_Keys (Game_ID, Order_Item_ID, Key_Value, Status)
+VALUES (81, NULL, 'TEST-INVALID-SOLD-001', 'Продан');
+```
+
+Вставка отклонена, сработало ограничение: `game_keys_status_order_check`, ошибка `23514` (нарушение CHECK)
+
+### Тест 2. Привязка ключа к позиции другой игры
+
+```sql
+INSERT INTO Game_Keys (Game_ID, Order_Item_ID, Key_Value, Status)
+VALUES (81, 28, 'TEST-INVALID-GAME-002', 'Продан');
+```
+
+Вставка отклонена, сработало ограничение: `game_keys_order_item_game_fk`, ошибка `23503` (нарушение внешнего ключа)

@@ -63,7 +63,8 @@ CREATE TABLE Order_Items (
     Unit_Price NUMERIC(10,2) NOT NULL CHECK (Unit_Price > 0),
     FOREIGN KEY (Order_ID) REFERENCES Orders(Order_ID),
     FOREIGN KEY (Game_ID) REFERENCES Games(Game_ID),
-    UNIQUE (Order_ID, Game_ID)
+    UNIQUE (Order_ID, Game_ID),
+    UNIQUE (Order_Item_ID, Game_ID)
 );
 
 CREATE TABLE Payments (
@@ -83,8 +84,14 @@ CREATE TABLE Game_Keys (
     Key_Value VARCHAR(255) UNIQUE NOT NULL,
     Status VARCHAR(20) NOT NULL DEFAULT 'Доступен',
     FOREIGN KEY (Game_ID) REFERENCES Games(Game_ID),
-    FOREIGN KEY (Order_Item_ID) REFERENCES Order_Items(Order_Item_ID),
-    CHECK (Status IN ('Доступен', 'Продан'))
+    FOREIGN KEY (Order_Item_ID, Game_ID)
+        REFERENCES Order_Items(Order_Item_ID, Game_ID),
+    CHECK (Status IN ('Доступен', 'Продан')),
+    CHECK (
+        (Status = 'Доступен' AND Order_Item_ID IS NULL)
+        OR
+        (Status = 'Продан' AND Order_Item_ID IS NOT NULL)
+    )
 );
 
 CREATE TABLE Suppliers (
