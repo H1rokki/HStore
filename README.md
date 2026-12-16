@@ -506,13 +506,13 @@ erDiagram
         TIMESTAMP Changed_At
     }
 
-    Employees ||--o{ Orders : processes
+    Employees o|--o{ Orders : processes
     Customers ||--o{ Orders : places
     Orders ||--|{ Order_Items : contains
     Games ||--o{ Order_Items : included_in
     Orders ||--o{ Payments : has
     Games ||--o{ Game_Keys : has
-    Order_Items ||--o{ Game_Keys : receives
+    Order_Items o|--o{ Game_Keys : receives
     Suppliers ||--o{ Deliveries : supplies
     Deliveries ||--|{ Delivery_Items : contains
     Games ||--o{ Delivery_Items : delivered
