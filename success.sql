@@ -1,4 +1,3 @@
--- psql, тестовая база ДЗ 2. Выделяем номер заранее для проверки до BEGIN.
 \set ON_ERROR_STOP on
 SELECT nextval('orders_order_id_seq') AS oid \gset
 \echo Заказ :oid
@@ -8,7 +7,7 @@ SELECT game_id,status,order_item_id FROM game_keys WHERE game_id IN (1,3) ORDER 
 BEGIN;
 INSERT INTO orders(order_id,customer_id,employee_id,total_amount)
 VALUES (:oid,1,2,0);
--- Проверка запаса без выдачи ключей. При нехватке прерываем всю операцию.
+
 DO $$
 BEGIN
  IF (SELECT count(DISTINCT g.game_id) FROM games g JOIN game_keys k USING(game_id)
