@@ -1,0 +1,22 @@
+Заказ 22
+order_id,customer_id,status,total_amount
+order_id,game_id,quantity,unit_price
+game_id,status,order_item_id
+3,Продан,1
+1,Продан,2
+1,Доступен,
+3,Доступен,
+BEGIN
+INSERT 0 1
+order_id,customer_id,status,total_amount
+22,2,Ожидает оплаты,0.00
+psql:rollback.sql:14: ERROR:  insert or update on table "order_items" violates foreign key constraint "order_items_game_id_fkey"
+DETAIL:  Key (game_id)=(-1) is not present in table "games".
+ROLLBACK
+order_id,customer_id,status,total_amount
+order_id,game_id,quantity,unit_price
+game_id,status,order_item_id
+3,Продан,1
+1,Продан,2
+1,Доступен,
+3,Доступен,

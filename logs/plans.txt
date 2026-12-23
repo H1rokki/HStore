@@ -1,84 +1,44 @@
--- Только на копии базы. Данные и индекс удаляются при откате.
-BEGIN;
 BEGIN
-INSERT INTO games(title, platform, price)
-SELECT 'Benchmark ' || n, 'Epic Games', 500
-FROM generate_series(1, 50000) AS n;
 INSERT 0 50000
-ANALYZE games;
 ANALYZE
-SELECT platform, count(*) FROM games GROUP BY platform ORDER BY platform;
-  platform   | count 
--------------+-------
- Epic Games  | 50000
- PlayStation |    20
- Steam       |    20
-(3 rows)
-
-SELECT indexdef FROM pg_indexes WHERE schemaname='public' AND tablename='games' ORDER BY indexname;
-                                          indexdef                                          
---------------------------------------------------------------------------------------------
- CREATE UNIQUE INDEX games_pkey ON public.games USING btree (game_id)
- CREATE UNIQUE INDEX games_title_platform_key ON public.games USING btree (title, platform)
-(2 rows)
-
--- Поиск из queries.sql до создания индекса.
-EXPLAIN (ANALYZE, BUFFERS)
-SELECT game_id,title,platform,price FROM games
-WHERE title ILIKE '%war%' AND platform='Steam' AND is_active
-ORDER BY title,game_id;
-                                                 QUERY PLAN                                                  
--------------------------------------------------------------------------------------------------------------
- Sort  (cost=1168.61..1168.62 rows=1 width=34) (actual time=14.175..14.176 rows=2.00 loops=1)
-   Sort Key: title, game_id
-   Sort Method: quicksort  Memory: 25kB
-   Buffers: shared hit=418
-   ->  Seq Scan on games  (cost=0.00..1168.60 rows=1 width=34) (actual time=0.053..14.161 rows=2.00 loops=1)
-         Filter: (is_active AND ((title)::text ~~* '%war%'::text) AND ((platform)::text = 'Steam'::text))
-         Rows Removed by Filter: 50038
-         Buffers: shared hit=418
- Planning:
-   Buffers: shared hit=11
- Planning Time: 0.139 ms
- Execution Time: 14.190 ms
-(12 rows)
-
-CREATE INDEX games_platform_idx ON games(platform);
+platform,count
+Epic Games,50000
+PlayStation,20
+Steam,20
+indexdef
+CREATE UNIQUE INDEX games_pkey ON public.games USING btree (game_id)
+"CREATE UNIQUE INDEX games_title_platform_key ON public.games USING btree (title, platform)"
+QUERY PLAN
+Sort  (cost=1168.61..1168.62 rows=1 width=34) (actual time=13.205..13.205 rows=2.00 loops=1)
+"  Sort Key: title, game_id"
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=418
+  ->  Seq Scan on games  (cost=0.00..1168.60 rows=1 width=34) (actual time=0.041..13.195 rows=2.00 loops=1)
+        Filter: (is_active AND ((title)::text ~~* '%war%'::text) AND ((platform)::text = 'Steam'::text))
+        Rows Removed by Filter: 50038
+        Buffers: shared hit=418
+Planning:
+  Buffers: shared hit=11
+Planning Time: 0.092 ms
+Execution Time: 13.211 ms
 CREATE INDEX
--- Те же параметры и данные после создания индекса.
-EXPLAIN (ANALYZE, BUFFERS)
-SELECT game_id,title,platform,price FROM games
-WHERE title ILIKE '%war%' AND platform='Steam' AND is_active
-ORDER BY title,game_id;
-                                                             QUERY PLAN                                                             
-------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=9.79..9.80 rows=1 width=34) (actual time=0.065..0.065 rows=2.00 loops=1)
-   Sort Key: title, game_id
-   Sort Method: quicksort  Memory: 25kB
-   Buffers: shared hit=1 read=2 written=2
-   ->  Index Scan using games_platform_idx on games  (cost=0.29..9.78 rows=1 width=34) (actual time=0.045..0.053 rows=2.00 loops=1)
-         Index Cond: ((platform)::text = 'Steam'::text)
-         Filter: (is_active AND ((title)::text ~~* '%war%'::text))
-         Rows Removed by Filter: 18
-         Index Searches: 1
-         Buffers: shared hit=1 read=2 written=2
- Planning:
-   Buffers: shared hit=5 read=1 written=1
- Planning Time: 0.331 ms
- Execution Time: 0.079 ms
-(14 rows)
-
-ROLLBACK;
+QUERY PLAN
+Sort  (cost=9.64..9.65 rows=1 width=34) (actual time=0.040..0.040 rows=2.00 loops=1)
+"  Sort Key: title, game_id"
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=1 read=2
+  ->  Index Scan using games_platform_idx on games  (cost=0.29..9.63 rows=1 width=34) (actual time=0.025..0.033 rows=2.00 loops=1)
+        Index Cond: ((platform)::text = 'Steam'::text)
+        Filter: (is_active AND ((title)::text ~~* '%war%'::text))
+        Rows Removed by Filter: 18
+        Index Searches: 1
+        Buffers: shared hit=1 read=2
+Planning:
+  Buffers: shared hit=5 read=1
+Planning Time: 0.312 ms
+Execution Time: 0.054 ms
 ROLLBACK
-SELECT count(*) AS games_after_rollback FROM games;
- games_after_rollback 
-----------------------
-                   40
-(1 row)
-
-SELECT to_regclass('public.games_platform_idx') IS NULL AS index_removed;
- index_removed 
----------------
- t
-(1 row)
-
+games_after_rollback
+40
+index_removed
+t
