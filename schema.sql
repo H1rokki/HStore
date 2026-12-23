@@ -72,7 +72,7 @@ CREATE TABLE Payments (
     Order_ID INT NOT NULL,
     Amount NUMERIC(10,2) NOT NULL CHECK (Amount > 0),
     Payment_Date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    Status VARCHAR(30) NOT NULL,
+    Status VARCHAR(30) NOT NULL CHECK (Status IN ('Успешно', 'Неудачно', 'Ожидает оплаты')),
     Payment_Method VARCHAR(30) NOT NULL,
     FOREIGN KEY (Order_ID) REFERENCES Orders(Order_ID)
 );

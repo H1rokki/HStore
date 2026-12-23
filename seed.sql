@@ -58,30 +58,32 @@ SELECT
     NULL,
     TRUE
 FROM (VALUES
-    ('Grand Theft Auto V', 999.00, 1499.00, DATE '2013-09-17'),
-    ('Red Dead Redemption 2', 1499.00, 2499.00, DATE '2018-10-26'),
-    ('God of War', 1499.00, 2499.00, DATE '2018-04-20'),
-    ('God of War Ragnarök', 2499.00, 3499.00, DATE '2022-11-09'),
-    ('The Last of Us Part I', 2499.00, 3499.00, DATE '2022-09-02'),
-    ('The Last of Us Part II Remastered', 2499.00, 3499.00, DATE '2024-01-19'),
-    ('Resident Evil 4', 1999.00, 2999.00, DATE '2023-03-24'),
-    ('Resident Evil Requiem', 3499.00, 3999.00, DATE '2026-02-27'),
-    ('Resident Evil Village', 1499.00, 2499.00, DATE '2021-05-07'),
-    ('Resident Evil 7: Biohazard', 999.00, 1499.00, DATE '2017-01-24'),
-    ('Black Myth: Wukong', 2999.00, 3499.00, DATE '2024-08-20'),
-    ('Marvel''s Spider-Man Remastered', 1999.00, 2999.00, DATE '2018-09-07'),
-    ('Marvel''s Spider-Man 2', 2999.00, 3999.00, DATE '2023-10-20'),
-    ('Marvel''s Spider-Man: Miles Morales', 1499.00, 1999.00, DATE '2020-11-12'),
-    ('Silent Hill 2', 2499.00, 3499.00, DATE '2024-10-08'),
-    ('Silent Hill f', 2999.00, 3499.00, DATE '2025-09-25'),
-    ('Pragmata', 2999.00, 3499.00, DATE '2026-04-17'),
-    ('Tomb Raider (2013)', 499.00, 999.00, DATE '2013-03-05'),
-    ('Rise of the Tomb Raider', 999.00, 1499.00, DATE '2015-11-10'),
-    ('Shadow of the Tomb Raider', 999.00, 1499.00, DATE '2018-09-14')
-) AS g(Title, Steam_Price, PS_Price, Release_Date)
+    (1, 'Grand Theft Auto V', 999.00, 1499.00, DATE '2013-09-17'),
+    (2, 'Red Dead Redemption 2', 1499.00, 2499.00, DATE '2018-10-26'),
+    (3, 'God of War', 1499.00, 2499.00, DATE '2018-04-20'),
+    (4, 'God of War Ragnarök', 2499.00, 3499.00, DATE '2022-11-09'),
+    (5, 'The Last of Us Part I', 2499.00, 3499.00, DATE '2022-09-02'),
+    (6, 'The Last of Us Part II Remastered', 2499.00, 3499.00, DATE '2024-01-19'),
+    (7, 'Resident Evil 4', 1999.00, 2999.00, DATE '2023-03-24'),
+    (8, 'Resident Evil Requiem', 3499.00, 3999.00, DATE '2026-02-27'),
+    (9, 'Resident Evil Village', 1499.00, 2499.00, DATE '2021-05-07'),
+    (10, 'Resident Evil 7: Biohazard', 999.00, 1499.00, DATE '2017-01-24'),
+    (11, 'Black Myth: Wukong', 2999.00, 3499.00, DATE '2024-08-20'),
+    (12, 'Marvel''s Spider-Man Remastered', 1999.00, 2999.00, DATE '2018-09-07'),
+    (13, 'Marvel''s Spider-Man 2', 2999.00, 3999.00, DATE '2023-10-20'),
+    (14, 'Marvel''s Spider-Man: Miles Morales', 1499.00, 1999.00, DATE '2020-11-12'),
+    (15, 'Silent Hill 2', 2499.00, 3499.00, DATE '2024-10-08'),
+    (16, 'Silent Hill f', 2999.00, 3499.00, DATE '2025-09-25'),
+    (17, 'Pragmata', 2999.00, 3499.00, DATE '2026-04-17'),
+    (18, 'Tomb Raider (2013)', 499.00, 999.00, DATE '2013-03-05'),
+    (19, 'Rise of the Tomb Raider', 999.00, 1499.00, DATE '2015-11-10'),
+    (20, 'Shadow of the Tomb Raider', 999.00, 1499.00, DATE '2018-09-14')
+) AS g(Sort_No, Title, Steam_Price, PS_Price, Release_Date)
 CROSS JOIN (
     VALUES ('Steam'), ('PlayStation')
-) AS p(Platform);
+) AS p(Platform)
+-- Фиксируем номера игр для CSV, транзакции и каталога.
+ORDER BY g.Sort_No, CASE WHEN p.Platform = 'Steam' THEN 1 ELSE 2 END;
 
 INSERT INTO Genres (Genre_Name)
 VALUES
@@ -260,7 +262,8 @@ JOIN Customers c ON c.Phone = o.Customer_Phone
 JOIN Employees e ON e.Phone = o.Employee_Phone
 JOIN item_data i ON i.Customer_Phone = o.Customer_Phone
 JOIN Games g ON g.Title = i.Game_Title AND g.Platform = i.Platform
-GROUP BY c.Customer_ID, e.Employee_ID, o.Created_At, o.Status;
+GROUP BY c.Customer_ID, e.Employee_ID, o.Created_At, o.Status
+ORDER BY o.Created_At, c.Customer_ID;
 
 INSERT INTO Order_Items (Order_ID, Game_ID, Quantity, Unit_Price)
 SELECT
@@ -299,7 +302,8 @@ FROM (VALUES
 ) AS i(Customer_Phone, Game_Title, Platform, Quantity, Created_At)
 JOIN Customers c ON c.Phone = i.Customer_Phone
 JOIN Orders o ON o.Customer_ID = c.Customer_ID AND o.Created_At = i.Created_At
-JOIN Games g ON g.Title = i.Game_Title AND g.Platform = i.Platform;
+JOIN Games g ON g.Title = i.Game_Title AND g.Platform = i.Platform
+ORDER BY o.Order_ID, g.Game_ID DESC;
 
 INSERT INTO Payments (Order_ID, Amount, Payment_Date, Status, Payment_Method)
 SELECT
@@ -312,7 +316,7 @@ SELECT
         ELSE 'Ожидает оплаты'
     END,
     'Банковская карта'
-FROM Orders;
+FROM Orders ORDER BY Order_ID;
 
 WITH sold AS (
     SELECT
