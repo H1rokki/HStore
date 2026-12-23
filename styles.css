@@ -1,0 +1,155 @@
+* {box-sizing:border-box}
+:root {
+  color-scheme:dark;
+  --bg:#0d1016;
+  --panel:#171b24;
+  --line:#2b303d;
+  --soft:#a4aebf;
+  --mint:#57e3b6;
+}
+body {margin:0; background:var(--bg); color:#f4f6fb; font:15px/1.4 "Segoe UI",sans-serif}
+.wrap {width:min(1280px,94%); margin:auto}
+header {background:#13161e; border-bottom:1px solid var(--line)}
+.bar,nav,a,.logo,.profile,.tools,h2,.report,.total,.item,button,h3,.search {
+  display:flex; align-items:center; gap:10px
+}
+.bar {gap:6%; min-height:76px}
+svg:not(.cover) {width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.logo {font-size:25px; letter-spacing:-1px}
+.logo svg {width:34px; height:34px; stroke:var(--mint); stroke-width:3.3}
+a {color:var(--soft); text-decoration:none; padding:10px 16px; border-radius:9px; font-weight:600}
+a:hover,a:focus-visible {background:#292e39; color:white}
+body:not(:has(:target)) a[href="#catalog"],
+body:has(#catalog:target) a[href="#catalog"],
+body:has(#order:target) a[href="#order"],
+body:has(#sales:target) a[href="#sales"] {color:var(--mint); background:#1b3333}
+.profile {margin-left:auto; font-size:14px; font-weight:600}
+.profile b {border-radius:50%; padding:10px; background:#37344e; color:#cfc4ff}
+small,p,.report>span,h3 span {color:var(--soft); font-size:13px; font-weight:400}
+small {display:block; margin-top:3px}
+h1 {font-size:32px; letter-spacing:-1px; margin:26px 0 20px}
+h2 {font-size:21px; margin:0; letter-spacing:-.4px}
+h2 svg {color:var(--mint); width:23px; height:23px}
+.layout {display:grid; grid-template-columns:minmax(0,1fr) 32%; gap:20px; align-items:start}
+section,form {border:1px solid var(--line); background:var(--panel); border-radius:16px; scroll-margin-top:16px}
+.tools {padding:19px 22px}
+.badge {font-size:13px; background:#2b3240; padding:2px 9px; border-radius:7px; color:#cbd2e1}
+input,select,button {font:inherit; accent-color:var(--mint)}
+select,.search {background:#10141c; color:inherit; border:1px solid #363d4d; border-radius:9px; padding:0 12px; height:41px; font-size:14px}
+.search {margin-left:auto; width:34%; color:var(--soft)}
+.search input {background:none; color:white; border:0; width:100%; min-width:0; outline:none}
+.search:focus-within,:focus-visible {outline:2px solid var(--mint); outline-offset:2px}
+::placeholder {color:#99a3b6}
+.row {display:grid; grid-template-columns:20px 66px minmax(0,1fr) 95px 66px 111px; gap:14px; align-items:center; padding:11px 22px; border-top:1px solid var(--line); font-weight:600; cursor:pointer}
+.heading {background:#131720; color:var(--soft); font-size:13px; cursor:default}
+.heading span:first-child {grid-column:1/4}
+.row input {width:17px; height:17px; margin:0; cursor:inherit}
+.cover {width:100%; border-radius:7px; fill:#151926}
+.row:hover {background:#212632}
+.row:has(:checked) {background:#193132; box-shadow:inset 3px 0 var(--mint)}
+.row:has(:disabled) {cursor:not-allowed; color:#aab2c3}
+.row:last-child {border-radius:0 0 15px 15px}
+.status {color:var(--mint); background:#1a3b35; border-radius:20px; padding:5px 10px; font-size:12px; justify-self:start}
+.status::before {content:""; display:inline-block; width:6px; height:6px; margin:0 7px 2px 0; border-radius:50%; background:currentColor}
+.row:has(:disabled) .status {color:#ffaaaa; background:#40272f}
+form,#sales {padding:24px}
+form {counter-reset:amount}
+form h2 {margin-bottom:22px}
+form select {width:100%; margin-top:8px}
+h3,.total,.item,.report,button {justify-content:space-between}
+h3 {font-size:15px; margin:23px 0 0; padding-bottom:12px; border-bottom:1px solid var(--line)}
+.item {display:none; padding:15px 0; font-weight:600; border-bottom:1px solid var(--line)}
+.item select {width:66px; margin:0; flex:none}
+.empty {padding:18px 0}
+.layout:has(.row :checked) .empty {display:none}
+/* Отмеченные игры появляются в форме. Цена одной копии в рублях. */
+.layout:has([value="1"][name="game"]:checked) .game1 {display:flex; --price:999}
+.layout:has([value="7"][name="game"]:checked) .game7 {display:flex; --price:2499}
+.layout:has([value="34"][name="game"]:checked) .game34 {display:flex; --price:3499}
+.layout:has([value="14"][name="game"]:checked) .game14 {display:flex; --price:2999}
+.layout:has([value="29"][name="game"]:checked) .game29 {display:flex; --price:2499}
+.layout:has([value="3"][name="game"]:checked) .game3 {display:flex; --price:1499}
+.layout:has([value="5"][name="game"]:checked) .game5 {display:flex; --price:1499}
+/* В скрытых строках счётчик не увеличивается. */
+.item:has(option[value="1"]:checked) {counter-increment:amount calc(var(--price) * 1)}
+.item:has(option[value="2"]:checked) {counter-increment:amount calc(var(--price) * 2)}
+.item:has(option[value="3"]:checked) {counter-increment:amount calc(var(--price) * 3)}
+.item:has(option[value="4"]:checked) {counter-increment:amount calc(var(--price) * 4)}
+.item:has(option[value="5"]:checked) {counter-increment:amount calc(var(--price) * 5)}
+.item:has(option[value="6"]:checked) {counter-increment:amount calc(var(--price) * 6)}
+.item:has(option[value="7"]:checked) {counter-increment:amount calc(var(--price) * 7)}
+.item:has(option[value="8"]:checked) {counter-increment:amount calc(var(--price) * 8)}
+.item:has(option[value="9"]:checked) {counter-increment:amount calc(var(--price) * 9)}
+.item:has(option[value="10"]:checked) {counter-increment:amount calc(var(--price) * 10)}
+.item:has(option[value="11"]:checked) {counter-increment:amount calc(var(--price) * 11)}
+.item:has(option[value="12"]:checked) {counter-increment:amount calc(var(--price) * 12)}
+.item:has(option[value="13"]:checked) {counter-increment:amount calc(var(--price) * 13)}
+.item:has(option[value="14"]:checked) {counter-increment:amount calc(var(--price) * 14)}
+.item:has(option[value="15"]:checked) {counter-increment:amount calc(var(--price) * 15)}
+.item:has(option[value="16"]:checked) {counter-increment:amount calc(var(--price) * 16)}
+.item:has(option[value="17"]:checked) {counter-increment:amount calc(var(--price) * 17)}
+.item:has(option[value="18"]:checked) {counter-increment:amount calc(var(--price) * 18)}
+.total {margin:20px 0; font-size:17px; font-weight:600}
+.total strong,.stats strong {font-size:25px; letter-spacing:-.6px}
+@supports selector(:has(*)) {
+  .total strong span {display:none}
+  .total strong::before {content:counter(amount)}
+}
+button {background:var(--mint); color:#0d3029; border:none; width:100%; padding:15px 18px; border-radius:10px; font-weight:700; cursor:not-allowed}
+.info {text-align:center; margin-top:14px}
+#sales {margin:20px 0 40px}
+.report>span {background:#232937; padding:6px 12px; border-radius:7px}
+p {margin:9px 0 20px}
+.stats {display:grid; grid-template-columns:1fr 1fr .8fr; gap:4%}
+.stats div {font-weight:600}
+.stats b,.stats strong {display:block; margin-top:6px; color:var(--mint)}
+.stats div:last-child {border-left:1px solid var(--line); padding-left:14%}
+meter {width:100%; height:12px; margin-top:5px}
+meter::-webkit-meter-bar {background:#333a46; border:0}
+meter::-webkit-meter-optimum-value {background:var(--mint)}
+.stats div:nth-child(2) meter::-webkit-meter-optimum-value {background:#aca1fc}
+@media(max-width:1150px) {
+  .row {grid-template-columns:18px 55px minmax(0,1fr) 75px 48px 98px; gap:9px; padding:12px}
+  form,.tools {padding:16px}
+  .layout {gap:14px}
+  .bar {gap:2%}
+}
+@media(max-width:980px) {
+  .layout {grid-template-columns:1fr}
+  .profile span {display:none}
+  .stats {grid-template-columns:1fr 1fr; gap:22px}
+  .stats div:last-child {border:none; padding:0; grid-column:1/-1}
+  .row {padding:12px 16px}
+}
+@media(max-width:690px) {
+  .bar {flex-wrap:wrap; padding:13px 0 9px; gap:10px}
+  nav {order:3; width:100%; justify-content:space-between; gap:0}
+  a {font-size:14px; padding:9px 7px; gap:6px}
+  .profile span {display:block; font-size:12px}
+  .profile small {font-size:11px}
+  .logo {font-size:22px}
+  h1 {font-size:26px; margin:17px 0}
+  h2 {font-size:19px}
+  .tools,.report {flex-wrap:wrap}
+  .tools h2 {width:100%}
+  .tools {gap:8px; padding:14px 10px}
+  .search {flex:1; min-width:0; padding:0 7px; gap:4px}
+  .search input,select {font-size:13px}
+  .tools select {padding:0 5px; max-width:44%}
+  .heading {display:none}
+  label.row {grid-template-columns:17px 48px minmax(0,1fr) auto; gap:9px; padding:13px 10px; font-size:14px}
+  .stock {grid-column:3; font-size:12px; color:var(--soft)}
+  .stock::before {content:"Ключи: "}
+  .status {justify-self:end; font-size:11px; padding:4px 7px}
+  .row b {justify-self:end}
+  #sales {padding:16px}
+  .stats {grid-template-columns:1fr}
+  .report>span {font-size:12px}
+}
+@media(max-width:365px) {
+  .cover,.profile span {display:none}
+  label.row {grid-template-columns:17px minmax(0,1fr) auto}
+  .stock {grid-column:2}
+  .tools select,.search {flex:auto; width:100%; max-width:none}
+  nav svg {display:none}
+}

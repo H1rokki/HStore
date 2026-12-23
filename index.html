@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HStore | Продажи игр</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <strong class="logo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4L2 20M13 4L9 20M22 4L18 20M5 12H20"/></svg>HStore</strong>
+    <nav aria-label="Разделы">
+      <a href="#catalog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>Каталог</a>
+      <a href="#order"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4H5L8 16H19L22 8H6M10 20H9M18 20H17"/></svg>Заказ</a>
+      <a href="#sales"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V12M12 20V4M20 20V8"/></svg>Аналитика</a>
+    </nav>
+    <div class="profile"><b>АС</b><span>Алексей Смирнов<small>Менеджер продаж</small></span></div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Продажа игр</h1>
+  <div class="layout">
+    <section id="catalog">
+      <div class="tools">
+        <h2>Каталог <span class="badge">8</span></h2>
+        <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 16L21 21M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 1 1 18 10.5"/></svg><input type="search" placeholder="Поиск по названию" aria-label="Поиск по названию"></label>
+        <select aria-label="Платформа"><option>Все платформы</option><option>Steam</option><option>PlayStation</option><option>Epic Games</option></select>
+      </div>
+      <div class="row heading"><span>Игра и платформа</span><span>Цена</span><span>Ключи</span><span>Статус</span></div>
+      <label class="row">
+        <input type="checkbox" name="game" form="order" value="1" checked>
+        <svg class="cover" viewBox="0 0 96 64" aria-hidden="true">
+          <defs><linearGradient id="sky1" x2="0" y2="1"><stop stop-color="#7646a4"/><stop offset="1" stop-color="#ff9e74"/></linearGradient></defs>
+          <rect width="96" height="64" fill="url(#sky1)"/>
+          <circle cx="68" cy="33" r="20" fill="#ffdb8d"/><path d="M0 64V41H9V28H16V48H23V32H30V44H40V22H49V47H62V38H71V52H96V64Z"/><path d="M75 64Q78 38 68 20Q50 22 47 31Q48 18 65 17Q51 11 46 14Q57 3 68 14Q73 3 87 5L74 16Q92 11 96 24Q86 18 74 20Q89 27 86 37L71 22L83 64Z" fill="#151429"/>
+        </svg>
+        <span>Grand Theft Auto V<small>Steam · № 1</small></span>
+        <b>999 ₽</b><span class="stock">18</span><span class="status">В наличии</span>
+      </label>
+      <label class="row">
+        <input type="checkbox" name="game" form="order" value="7">
+        <svg class="cover" viewBox="0 0 96 64" aria-hidden="true">
+          <defs><linearGradient id="sky7" x2="0" y2="1"><stop stop-color="#19486b"/><stop offset="1" stop-color="#9ae9ec"/></linearGradient></defs>
+          <rect width="96" height="64" fill="url(#sky7)"/>
+          <path fill="#d7faff" d="M0 45L33 8L53 36L74 16L96 42V64H0Z"/><path d="M0 49L33 8L22 32L35 25L50 44L74 16L64 39L78 33L96 47V64H0Z"/><path d="M46 57L59 11M46 9Q56 16 70 13L67 26Q55 28 44 20Z" stroke="#1b2532" stroke-width="5" fill="#adccdd"/>
+        </svg>
+        <span>God of War Ragnarök<small>Steam · № 7</small></span>
+        <b>2 499 ₽</b><span class="stock">14</span><span class="status">В наличии</span>
+      </label>
+      <label class="row">
+        <input type="checkbox" name="game" form="order" value="34">
+        <svg class="cover" viewBox="0 0 96 64" aria-hidden="true">
+          <defs><linearGradient id="sky34" x2="0" y2="1"><stop stop-color="#101438"/><stop offset="1" stop-color="#6466bc"/></linearGradient></defs>
+          <rect width="96" height="64" fill="url(#sky34)"/>
+          <circle cx="29" cy="26" r="20" fill="#f3edda"/><circle cx="36" cy="21" r="17" fill="#292e61"/><path fill="#accfff" d="M0 62Q50 20 96 52V64H0Z"/><path d="M0 64Q50 26 96 53V64Z"/><path d="M60 41L74 12L75 43L68 38Z" fill="white"/><path stroke="#ff9953" stroke-width="3" d="M66 41L57 62"/>
+        </svg>
+        <span>Pragmata<small>PlayStation · № 34</small></span>
+        <b>3 499 ₽</b><span class="stock">13</span><span class="status">В наличии</span>
+      </label>
+      <label class="row">
+        <input type="checkbox" name="game" form="order" value="14">
+        <svg class="cover" viewBox="0 0 96 64" aria-hidden="true">
+          <defs><linearGradient id="sky14" x2="0" y2="1"><stop stop-color="#341727"/><stop offset="1" stop-color="#fc6342"/></linearGradient></defs>
+          <rect width="96" height="64" fill="url(#sky14)"/>
+          <circle cx="57" cy="29" r="23" fill="#ffb16c"/><path d="M0 64V46L27 40V26L39 13L48 25V34H57V17L62 3L68 17V40L96 31V64Z"/><path fill="#fc7546" d="M36 28H40V36H36ZM61 19H64V25H61Z"/>
+        </svg>
+        <span>Resident Evil 4<small>PlayStation · № 14</small></span>
+        <b>2 999 ₽</b><span class="stock">12</span><span class="status">В наличии</span>
+      </label>
+      <label class="row">
+        <input type="checkbox" name="game" form="order" value="29">
+        <svg class="cover" viewBox="0 0 96 64" aria-hidden="true">
+          <defs><linearGradient id="sky29" x2="0" y2="1"><stop stop-color="#637877"/><stop offset="1" stop-color="#dee6ce"/></linearGradient></defs>
+          <rect width="96" height="64" fill="url(#sky29)"/>
+          <path stroke="#586566" stroke-width="2" d="M10 0L13 54M23 0L18 48M84 0L79 54M90 0L91 56M18 28L1 3M80 27L96 5"/><path d="M0 44L42 49L25 64H0ZM96 40L54 49L69 64H96ZM43 47L45 31L49 27L48 21H53L52 27L56 31L57 47H52L51 36L48 47Z"/>
+        </svg>
+        <span>Silent Hill 2<small>Steam · № 29</small></span>
+        <b>2 499 ₽</b><span class="stock">10</span><span class="status">В наличии</span>
+      </label>
+      <label class="row">
+        <input type="checkbox" name="game" form="order" value="3" checked>
+        <svg class="cover" viewBox="0 0 96 64" aria-hidden="true">
+          <defs><linearGradient id="sky3" x2="0" y2="1"><stop stop-color="#b31521"/><stop offset="1" stop-color="#ff762a"/></linearGradient></defs>
+          <rect width="96" height="64" fill="url(#sky3)"/>
+          <circle cx="47" cy="33" r="25" fill="#ffcc5e"/><path d="M0 64V48L34 39L40 32L39 26Q6 24 11 17L33 20L38 8L57 9L62 20L86 16Q89 23 58 26L56 34L66 42L96 50V64Z"/>
+        </svg>
+        <span>Red Dead Redemption 2<small>Steam · № 3</small></span>
+        <b>1 499 ₽</b><span class="stock">4</span><span class="status">В наличии</span>
+      </label>
+      <label class="row">
+        <input type="checkbox" name="game" form="order" value="5">
+        <svg class="cover" viewBox="0 0 96 64" aria-hidden="true">
+          <defs><linearGradient id="sky5" x2="0" y2="1"><stop stop-color="#284255"/><stop offset="1" stop-color="#dfb681"/></linearGradient></defs>
+          <rect width="96" height="64" fill="url(#sky5)"/>
+          <path d="M0 57L21 23L38 42L72 15L96 55V64H0Z"/><circle cx="48" cy="31" r="21" stroke="#c63825" stroke-width="7" fill="none"/><path d="M43 32H53L58 64H37Z"/><circle cx="48" cy="27" r="6"/>
+        </svg>
+        <span>God of War<small>Steam · № 5</small></span>
+        <b>1 499 ₽</b><span class="stock">3</span><span class="status">В наличии</span>
+      </label>
+      <label class="row">
+        <input type="checkbox" name="game" form="order" value="2" disabled>
+        <svg class="cover" viewBox="0 0 96 64" aria-hidden="true">
+          <defs><linearGradient id="sky2" x2="0" y2="1"><stop stop-color="#7646a4"/><stop offset="1" stop-color="#ff9e74"/></linearGradient></defs>
+          <rect width="96" height="64" fill="url(#sky2)"/>
+          <circle cx="68" cy="33" r="20" fill="#ffdb8d"/><path d="M0 64V41H9V28H16V48H23V32H30V44H40V22H49V47H62V38H71V52H96V64Z"/><path d="M75 64Q78 38 68 20Q50 22 47 31Q48 18 65 17Q51 11 46 14Q57 3 68 14Q73 3 87 5L74 16Q92 11 96 24Q86 18 74 20Q89 27 86 37L71 22L83 64Z" fill="#151429"/>
+        </svg>
+        <span>Grand Theft Auto V<small>PlayStation · № 2</small></span>
+        <b>1 499 ₽</b><span class="stock">0</span><span class="status">Нет ключей</span>
+      </label>
+    </section>
+    <form id="order">
+      <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4H5L8 16H19L22 8H6M10 20H9M18 20H17"/></svg>Новый заказ</h2>
+      <label>Покупатель
+        <select name="customer">
+          <option value="1">Александр Орлов</option>
+          <option value="2">Мария Васильева</option>
+        </select>
+      </label>
+      <input type="hidden" name="employee" value="2">
+      <h3>Выбранные игры <span>Копии</span></h3>
+      <p class="empty">Выберите игру в каталоге</p>
+      <label class="item game1">
+        <span>Grand Theft Auto V<small>Steam · 999 ₽ за копию</small></span>
+        <select name="qty_1" aria-label="Количество копий Grand Theft Auto V"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option></select>
+      </label>
+      <label class="item game7">
+        <span>God of War Ragnarök<small>Steam · 2 499 ₽ за копию</small></span>
+        <select name="qty_7" aria-label="Количество копий God of War Ragnarök"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option></select>
+      </label>
+      <label class="item game34">
+        <span>Pragmata<small>PlayStation · 3 499 ₽ за копию</small></span>
+        <select name="qty_34" aria-label="Количество копий Pragmata"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option></select>
+      </label>
+      <label class="item game14">
+        <span>Resident Evil 4<small>PlayStation · 2 999 ₽ за копию</small></span>
+        <select name="qty_14" aria-label="Количество копий Resident Evil 4"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select>
+      </label>
+      <label class="item game29">
+        <span>Silent Hill 2<small>Steam · 2 499 ₽ за копию</small></span>
+        <select name="qty_29" aria-label="Количество копий Silent Hill 2"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
+      </label>
+      <label class="item game3">
+        <span>Red Dead Redemption 2<small>Steam · 1 499 ₽ за копию</small></span>
+        <select name="qty_3" aria-label="Количество копий Red Dead Redemption 2"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+      </label>
+      <label class="item game5">
+        <span>God of War<small>Steam · 1 499 ₽ за копию</small></span>
+        <select name="qty_5" aria-label="Количество копий God of War"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+      </label>
+      <div class="total">Итого <strong><span>2 498</span> ₽</strong></div>
+      <button type="submit" disabled>Оформить заказ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19"/></svg></button>
+      <small class="info">Ключи выдаются после оплаты</small>
+    </form>
+  </div>
+  <section id="sales">
+    <div class="report"><h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V12M12 20V4M20 20V8"/></svg>Лидеры продаж</h2><span>10.03.2026 14:25 - 20.03.2026 14:05</span></div>
+    <p>Выполненные и оплаченные заказы до указанного времени окончания, не включая его. От двух копий на игру по всем платформам.</p>
+    <div class="stats">
+      <div>Grand Theft Auto V <b>3 копии · 3 997 ₽</b><meter min="0" max="5" value="3">3 из 5</meter></div>
+      <div>Resident Evil 7: Biohazard <b>2 копии · 1 998 ₽</b><meter min="0" max="5" value="2">2 из 5</meter></div>
+      <div>Итого по двум играм<strong>5 копий · 5 995 ₽</strong></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
