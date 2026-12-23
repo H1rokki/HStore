@@ -46,103 +46,23 @@ select,.search {background:#10141c; color:inherit; border:1px solid #363d4d; bor
 .row input {width:17px; height:17px; margin:0; cursor:inherit}
 .cover {width:100%; border-radius:7px; fill:#151926}
 .row:hover {background:#212632}
-.row:has(:checked) {background:#193132; box-shadow:inset 3px 0 var(--mint)}
-.row:has(:disabled) {cursor:not-allowed; color:#aab2c3}
+.row:has(input:checked) {background:#193132; box-shadow:inset 3px 0 var(--mint)}
+.row:has(input:disabled) {cursor:not-allowed; color:#aab2c3}
 .row:last-child {border-radius:0 0 15px 15px}
 .status {color:var(--mint); background:#1a3b35; border-radius:20px; padding:5px 10px; font-size:12px; justify-self:start}
 .status::before {content:""; display:inline-block; width:6px; height:6px; margin:0 7px 2px 0; border-radius:50%; background:currentColor}
-.row:has(:disabled) .status {color:#ffaaaa; background:#40272f}
+.row:has(input:disabled) .status {color:#ffaaaa; background:#40272f}
 form,#sales {padding:24px}
-form {counter-reset:amount}
 form h2 {margin-bottom:22px}
 form select {width:100%; margin-top:8px}
 h3,.total,.item,.report,button {justify-content:space-between}
 h3 {font-size:15px; margin:23px 0 0; padding-bottom:12px; border-bottom:1px solid var(--line)}
-.item {display:none; padding:15px 0; font-weight:600; border-bottom:1px solid var(--line)}
+.item {display:flex; padding:15px 0; font-weight:600; border-bottom:1px solid var(--line)}
 .item select {width:66px; margin:0; flex:none}
 .empty {padding:18px 0}
-.layout:has(.row :checked) .empty {display:none}
-/* Отмеченные игры появляются в форме. Цена одной копии в рублях. */
-.layout:has([value="1"][name="game"]:checked) .game1 {display:flex; --price:999}
-.layout:has([value="35"][name="game"]:checked) .game35 {display:flex; --price:499}
-.layout:has([value="13"][name="game"]:checked) .game13 {display:flex; --price:1999}
-.layout:has([value="3"][name="game"]:checked) .game3 {display:flex; --price:1499}
-.layout:has([value="37"][name="game"]:checked) .game37 {display:flex; --price:999}
-.layout:has([value="19"][name="game"]:checked) .game19 {display:flex; --price:999}
-.layout:has([value="6"][name="game"]:checked) .game6 {display:flex; --price:2499}
-.layout:has([value="18"][name="game"]:checked) .game18 {display:flex; --price:2499}
-.layout:has([value="27"][name="game"]:checked) .game27 {display:flex; --price:1499}
-.layout:has([value="7"][name="game"]:checked) .game7 {display:flex; --price:2499}
-.layout:has([value="23"][name="game"]:checked) .game23 {display:flex; --price:1999}
-.layout:has([value="40"][name="game"]:checked) .game40 {display:flex; --price:1499}
-.layout:has([value="26"][name="game"]:checked) .game26 {display:flex; --price:3999}
-.layout:has([value="10"][name="game"]:checked) .game10 {display:flex; --price:3499}
-.layout:has([value="30"][name="game"]:checked) .game30 {display:flex; --price:3499}
-.layout:has([value="34"][name="game"]:checked) .game34 {display:flex; --price:3499}
-.layout:has([value="21"][name="game"]:checked) .game21 {display:flex; --price:2999}
-.layout:has([value="12"][name="game"]:checked) .game12 {display:flex; --price:3499}
-.layout:has([value="31"][name="game"]:checked) .game31 {display:flex; --price:2999}
-.layout:has([value="15"][name="game"]:checked) .game15 {display:flex; --price:3499}
-.layout:has([value="5"][name="game"]:checked) .game5 {display:flex; --price:1499}
-.layout:has([value="8"][name="game"]:checked) .game8 {display:flex; --price:3499}
-.layout:has([value="14"][name="game"]:checked) .game14 {display:flex; --price:2999}
-.layout:has([value="29"][name="game"]:checked) .game29 {display:flex; --price:2499}
-.item:has(option[value="1"]:checked) {counter-increment:amount calc(var(--price) * 1)}
-.item:has(option[value="2"]:checked) {counter-increment:amount calc(var(--price) * 2)}
-.item:has(option[value="3"]:checked) {counter-increment:amount calc(var(--price) * 3)}
-.item:has(option[value="4"]:checked) {counter-increment:amount calc(var(--price) * 4)}
-.item:has(option[value="5"]:checked) {counter-increment:amount calc(var(--price) * 5)}
-.item:has(option[value="6"]:checked) {counter-increment:amount calc(var(--price) * 6)}
-.item:has(option[value="7"]:checked) {counter-increment:amount calc(var(--price) * 7)}
-.item:has(option[value="8"]:checked) {counter-increment:amount calc(var(--price) * 8)}
-.item:has(option[value="9"]:checked) {counter-increment:amount calc(var(--price) * 9)}
-.item:has(option[value="10"]:checked) {counter-increment:amount calc(var(--price) * 10)}
-.item:has(option[value="11"]:checked) {counter-increment:amount calc(var(--price) * 11)}
-.item:has(option[value="12"]:checked) {counter-increment:amount calc(var(--price) * 12)}
-.item:has(option[value="13"]:checked) {counter-increment:amount calc(var(--price) * 13)}
-.item:has(option[value="14"]:checked) {counter-increment:amount calc(var(--price) * 14)}
-.item:has(option[value="15"]:checked) {counter-increment:amount calc(var(--price) * 15)}
-.item:has(option[value="16"]:checked) {counter-increment:amount calc(var(--price) * 16)}
-.item:has(option[value="17"]:checked) {counter-increment:amount calc(var(--price) * 17)}
-.item:has(option[value="18"]:checked) {counter-increment:amount calc(var(--price) * 18)}
-.item:has(option[value="19"]:checked) {counter-increment:amount calc(var(--price) * 19)}
-.item:has(option[value="20"]:checked) {counter-increment:amount calc(var(--price) * 20)}
-.item:has(option[value="21"]:checked) {counter-increment:amount calc(var(--price) * 21)}
-.item:has(option[value="22"]:checked) {counter-increment:amount calc(var(--price) * 22)}
-.item:has(option[value="23"]:checked) {counter-increment:amount calc(var(--price) * 23)}
-.item:has(option[value="24"]:checked) {counter-increment:amount calc(var(--price) * 24)}
-.item:has(option[value="25"]:checked) {counter-increment:amount calc(var(--price) * 25)}
-.item:has(option[value="26"]:checked) {counter-increment:amount calc(var(--price) * 26)}
-.item:has(option[value="27"]:checked) {counter-increment:amount calc(var(--price) * 27)}
-.item:has(option[value="28"]:checked) {counter-increment:amount calc(var(--price) * 28)}
-.item:has(option[value="29"]:checked) {counter-increment:amount calc(var(--price) * 29)}
-.item:has(option[value="30"]:checked) {counter-increment:amount calc(var(--price) * 30)}
-.item:has(option[value="31"]:checked) {counter-increment:amount calc(var(--price) * 31)}
-.item:has(option[value="32"]:checked) {counter-increment:amount calc(var(--price) * 32)}
-.item:has(option[value="33"]:checked) {counter-increment:amount calc(var(--price) * 33)}
-.item:has(option[value="34"]:checked) {counter-increment:amount calc(var(--price) * 34)}
-.item:has(option[value="35"]:checked) {counter-increment:amount calc(var(--price) * 35)}
-.item:has(option[value="36"]:checked) {counter-increment:amount calc(var(--price) * 36)}
-.item:has(option[value="37"]:checked) {counter-increment:amount calc(var(--price) * 37)}
-.item:has(option[value="38"]:checked) {counter-increment:amount calc(var(--price) * 38)}
-.item:has(option[value="39"]:checked) {counter-increment:amount calc(var(--price) * 39)}
-.item:has(option[value="40"]:checked) {counter-increment:amount calc(var(--price) * 40)}
-.item:has(option[value="41"]:checked) {counter-increment:amount calc(var(--price) * 41)}
-.item:has(option[value="42"]:checked) {counter-increment:amount calc(var(--price) * 42)}
-.item:has(option[value="43"]:checked) {counter-increment:amount calc(var(--price) * 43)}
-.item:has(option[value="44"]:checked) {counter-increment:amount calc(var(--price) * 44)}
-.item:has(option[value="45"]:checked) {counter-increment:amount calc(var(--price) * 45)}
-.item:has(option[value="46"]:checked) {counter-increment:amount calc(var(--price) * 46)}
-.item:has(option[value="47"]:checked) {counter-increment:amount calc(var(--price) * 47)}
-.item:has(option[value="48"]:checked) {counter-increment:amount calc(var(--price) * 48)}
-.item:has(option[value="49"]:checked) {counter-increment:amount calc(var(--price) * 49)}
 .total {margin:20px 0; font-size:17px; font-weight:600}
 .total strong,.stats strong {font-size:25px; letter-spacing:-.6px}
-@supports selector(:has(*)) {
-  .total strong span {display:none}
-  .total strong::before {content:counter(amount)}
-}
-button {background:var(--mint); color:#0d3029; border:none; width:100%; padding:15px 18px; border-radius:10px; font-weight:700; cursor:not-allowed}
+button {background:var(--mint); color:#0d3029; border:none; width:100%; padding:15px 18px; border-radius:10px; font-weight:700; cursor:pointer}
 .info {text-align:center; margin-top:14px}
 #sales {margin:20px 0 40px}
 .report>span {background:#232937; padding:6px 12px; border-radius:7px}
@@ -184,7 +104,7 @@ meter::-webkit-meter-optimum-value {background:var(--mint)}
   .search input,select {font-size:13px}
   .tools select {padding:0 5px; max-width:44%}
   .heading {display:none}
-  label.row {grid-template-columns:17px 48px minmax(0,1fr) auto; gap:9px; padding:13px 10px; font-size:14px}
+  #results .row {grid-template-columns:17px 48px minmax(0,1fr) auto; gap:9px; padding:13px 10px; font-size:14px}
   .stock {grid-column:3; font-size:12px; color:var(--soft)}
   .stock::before {content:"Ключи: "}
   .status {justify-self:end; font-size:11px; padding:4px 7px}
@@ -195,13 +115,51 @@ meter::-webkit-meter-optimum-value {background:var(--mint)}
 }
 @media(max-width:365px) {
   .cover,.profile span {display:none}
-  label.row {grid-template-columns:17px minmax(0,1fr) auto}
+  #results .row {grid-template-columns:17px minmax(0,1fr) auto}
   .stock {grid-column:2}
   .tools select,.search {flex:auto; width:100%; max-width:none}
   nav svg {display:none}
 }
-
-@media(min-width:981px) {
-  #order {position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto}
+.page-title,.receipt,.line {display:flex; align-items:center; justify-content:space-between; gap:10px}
+.page-title a {padding:8px 12px; color:var(--mint); background:#193132; font-size:14px}
+.side {min-width:0}
+#history {margin-bottom:14px; padding:18px 22px; background:#142a29; border-color:#255049}
+#history p {margin:0}
+#history:has(>p):not(:target) {display:none}
+#history strong,.pending {color:var(--mint)}
+#history details+details {border-top:1px solid #335453; padding-top:12px; margin-top:12px}
+summary {cursor:pointer; font-weight:600}
+summary small {margin:6px 0 0}
+.line {font-size:14px; margin:12px 0}
+.line b {white-space:nowrap}
+.receipt {border-top:1px solid #335453; padding-top:12px}
+.receipt span {font-size:13px; color:#ffda8b}
+#nothing {padding:36px 12px; text-align:center}
+#clear,.remove {background:transparent; color:var(--mint); width:auto; padding:6px; margin:6px auto 0}
+.remove {margin:0; color:var(--soft); font-size:20px}
+.item label {flex:1}
+button:hover {filter:brightness(1.1)}
+.remove:hover,#clear:hover {background:#293540}
+[aria-invalid="true"] {border-color:#ff9393}
+[role="alert"]:not(:empty) {margin-top:9px; color:#ffaaaa; font-size:14px}
+@media(max-width:550px){
+  .page-title a {font-size:12px; padding:7px}
+  .page-title h1 {font-size:21px}
+  #history {padding:16px}
+  .item {gap:4px}
+  .page-title {flex-wrap:wrap; gap:0}
 }
-.item span,.row span {min-width:0; overflow-wrap:anywhere}
+
+.product {min-width:0; overflow-wrap:anywhere}
+.product label {display:block; cursor:inherit}
+.product select {display:block; width:150px; max-width:100%; margin-top:5px; padding:0 4px; height:29px; font-size:12px; color:#d5dce9; cursor:pointer}
+.product select:disabled {opacity:1; cursor:default; appearance:none; padding:0; background:none; border:none; height:auto}
+.pending:empty {display:none}
+@media(min-width:981px) {
+  .side {position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto}
+}
+@media(max-width:690px) {
+  #results .row {grid-template-columns:17px minmax(0,1fr) auto}
+  .row .cover {display:none}
+  .stock {grid-column:2}
+}
