@@ -187,7 +187,7 @@ HStore - интернет магазин цифровых видеоигр. Ма
 - `Order_ID` ссылается на `Orders(Order_ID)`
 - `Game_ID` ссылается на `Games(Game_ID)`
 - Один заказ может содержать несколько разных игр
-- Количество копий одной игры указывается в поле `Количество`
+- Количество копий одной игры указывается в поле `Quantity`
 - Цена сохраняется на момент оформления заказа, даже если позже цена игры изменится
 - Одна и та же игра не должна повторяться отдельными позициями в одном заказе
 
@@ -227,7 +227,7 @@ HStore - интернет магазин цифровых видеоигр. Ма
 
 **Правила:**
 - `Game_ID` ссылается на `Games(Game_ID)`
-- `Order_Item_ID` ссылается на `Order_Items(Order_Item_ID)`
+- Составной внешний ключ `(Order_Item_ID, Game_ID)` ссылается на `Order_Items(Order_Item_ID, Game_ID)`. У проданного ключа позиция обязательна, у доступного она равна `NULL`
 - Каждый ключ уникален и может быть продан только один раз
 - Статусы ключа: `Доступен`, `Продан`
 - После успешной оплаты ключ автоматически выдаётся покупателю
@@ -331,8 +331,7 @@ HStore - интернет магазин цифровых видеоигр. Ма
 |---|---|---|---|
 | Price_History_ID | SERIAL | PRIMARY KEY | ID записи |
 | Game_ID | INT | NOT NULL, FOREIGN KEY | ID игры |
-| Old_Price | NUMERIC(10,2) | NOT NULL | Предыдущая цена |
-| New_Price | NUMERIC(10,2) | NOT NULL, CHECK (New_Price > 0) | Новая цена |
+| Price | NUMERIC(10,2) | NOT NULL, CHECK (Price > 0) | Цена на момент изменения |
 | Changed_At | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Дата и время изменения |
 
 **Правила:**
@@ -523,16 +522,25 @@ erDiagram
     Discounts ||--o{ Game_Discounts : applies
 ```
 
-## Тестовый период отчёта 
+## Тестовый период отчёта
+
+Контрольные результаты относятся к пустой базе после однократного запуска `schema.sql` и `seed.sql`, до добавления новых заказов.
+
+```sql
 SELECT Order_ID, Created_At, Status, Total_Amount
 FROM Orders
 WHERE Status = 'Выполнен'
   AND Created_At >= TIMESTAMP '2026-03-10 14:25:00'
   AND Created_At < TIMESTAMP '2026-03-20 14:05:00'
 ORDER BY Created_At;
+```
 
-Заказ №21 - включён в отчёт
-Заказ №40 - исключён из отчёта
+Запрос вернул 8 выполненных заказов с номерами 1, 4, 7, 9, 11, 14, 16 и 18.
+
+| Заказ | Created_At | Статус | Результат |
+|---|---|---|---|
+| №1 | 2026-03-10 14:25:00 | Выполнен | Включён по нижней границе `>=` |
+| №20 | 2026-03-20 14:05:00 | Выполнен | Исключён по верхней границе `<` |
 
 
 ## Порядок запуска скриптов
@@ -564,22 +572,53 @@ ORDER BY Created_At;
 | Game_Price_History | 20 |
 
 
+В исходных данных 7 доступных ключей с `Order_Item_ID IS NULL`. Для 17 игр нет позиций заказа. Заказы №1 и №4 имеют разные суммы (2498 и 3499 руб.).
+
 ## Проверка ограничений
+
+Выполните каждый INSERT отдельно после загрузки данных, вне общей транзакции. Обе ошибки ожидаемы. Число строк в `Game_Keys` остаётся равным 22.
 
 ### Тест 1. Проданный ключ без позиции заказа
 
 ```sql
 INSERT INTO Game_Keys (Game_ID, Order_Item_ID, Key_Value, Status)
-VALUES (81, NULL, 'TEST-INVALID-SOLD-001', 'Продан');
+VALUES (1, NULL, 'TEST-INVALID-SOLD-001', 'Продан');
 ```
 
-Вставка отклонена, сработало ограничение: `game_keys_status_order_check`, ошибка `23514` (нарушение CHECK)
+PostgreSQL отклонил вставку по ограничению `game_keys_check` (CHECK, SQLSTATE `23514`). Игра №1 существует, но для статуса «Продан» требуется позиция заказа.
 
 ### Тест 2. Привязка ключа к позиции другой игры
 
+Проверим, каким играм принадлежат позиции.
+
 ```sql
-INSERT INTO Game_Keys (Game_ID, Order_Item_ID, Key_Value, Status)
-VALUES (81, 28, 'TEST-INVALID-GAME-002', 'Продан');
+SELECT oi.Order_Item_ID, oi.Game_ID, g.Title
+FROM Order_Items oi
+JOIN Games g ON g.Game_ID = oi.Game_ID
+WHERE oi.Order_Item_ID IN (1, 2)
+ORDER BY oi.Order_Item_ID;
 ```
 
-Вставка отклонена, сработало ограничение: `game_keys_order_item_game_fk`, ошибка `23503` (нарушение внешнего ключа)
+| Order_Item_ID | Game_ID | Title |
+|---:|---:|---|
+| 1 | 3 | Red Dead Redemption 2 |
+| 2 | 1 | Grand Theft Auto V |
+
+Попробуем привязать ключ игры №3 к позиции №2, которая относится к игре №1.
+
+```sql
+INSERT INTO Game_Keys (Game_ID, Order_Item_ID, Key_Value, Status)
+VALUES (3, 2, 'TEST-INVALID-GAME-002', 'Продан');
+```
+
+PostgreSQL отклонил вставку по ограничению `game_keys_order_item_id_game_id_fkey` (составной внешний ключ, SQLSTATE `23503`). Оба идентификатора существуют, но в `Order_Items` нет пары `(Order_Item_ID, Game_ID) = (2, 3)`.
+
+### Проверка после обоих тестов
+
+```sql
+SELECT COUNT(*) AS total_keys,
+       COUNT(*) FILTER (WHERE Key_Value IN ('TEST-INVALID-SOLD-001', 'TEST-INVALID-GAME-002')) AS test_keys
+FROM Game_Keys;
+```
+
+Результат проверки - `total_keys = 22`, `test_keys = 0`.
