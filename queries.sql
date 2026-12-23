@@ -1,12 +1,12 @@
--- 1. Каталог для ДЗ 7. Первые 8 активных предложений, по убыванию остатка,
--- при равенстве по возрастанию ID. В исходной базе семь доступных и одно без остатка.
+-- 1. Каталог: 20 игр по две платформы. Сначала предложения с большим остатком.
+-- При равенстве сортируем по ID. В тестовой базе доступны 24 из 40 предложений.
 SELECT g.game_id, g.title, g.platform, g.price, count(k.key_id) AS stock,
        CASE WHEN count(k.key_id)>0 THEN 'В наличии' ELSE 'Нет ключей' END AS availability
 FROM games g LEFT JOIN game_keys k ON k.game_id=g.game_id AND k.status='Доступен'
 WHERE g.is_active
 GROUP BY g.game_id
 ORDER BY stock DESC, g.game_id
-LIMIT 8;
+LIMIT 40;
 
 -- 2. Поиск активных игр. %war% и Steam дадут обе God of War.
 -- Для второй проверки заменить на %hill% и PlayStation, ожидаются Silent Hill 2 и Silent Hill f.
@@ -18,7 +18,8 @@ ORDER BY title,game_id;
 -- Все статусы, без фильтра по дате. В выполненных заказах ожидаем нулевой остаток, в ожидающих полную сумму.
 SELECT o.order_id,c.last_name,o.status,p.paid_at,
        CASE WHEN o.status='Отменён' THEN 'Отменён'
-            WHEN p.paid_at IS NULL THEN 'Нет оплаты' ELSE 'Получена' END AS payment,
+            WHEN p.paid_at IS NULL THEN 'Нет оплаты'
+            WHEN p.paid < o.total_amount THEN 'Частичная' ELSE 'Получена' END AS payment,
        CASE WHEN o.status='Отменён' THEN 0
             ELSE greatest(o.total_amount-COALESCE(p.paid,0),0) END AS due
 FROM orders o JOIN customers c USING(customer_id)

@@ -1,3 +1,5 @@
+BEGIN;
+
 INSERT INTO Employees
 (First_Name, Last_Name, Phone, Password_Hash, Role, Is_Active)
 VALUES
@@ -318,48 +320,6 @@ SELECT
     'Банковская карта'
 FROM Orders ORDER BY Order_ID;
 
-WITH sold AS (
-    SELECT
-        oi.Game_ID,
-        oi.Order_Item_ID,
-        ROW_NUMBER() OVER (
-            ORDER BY o.Order_ID, oi.Order_Item_ID, n.num
-        ) AS num
-    FROM Orders o
-    JOIN Order_Items oi ON oi.Order_ID = o.Order_ID
-    CROSS JOIN LATERAL generate_series(1, oi.Quantity) n(num)
-    WHERE o.Status = 'Выполнен'
-),
-available AS (
-    SELECT * FROM (VALUES
-        ('Grand Theft Auto V', 'Steam', 'HSTORE-TEST-AV-0001'),
-        ('Red Dead Redemption 2', 'Steam', 'HSTORE-TEST-AV-0002'),
-        ('God of War', 'Steam', 'HSTORE-TEST-AV-0003'),
-        ('Resident Evil 4', 'PlayStation', 'HSTORE-TEST-AV-0004'),
-        ('Silent Hill 2', 'Steam', 'HSTORE-TEST-AV-0005'),
-        ('Pragmata', 'PlayStation', 'HSTORE-TEST-AV-0006'),
-        ('God of War Ragnarök', 'Steam', 'HSTORE-TEST-AV-0007')
-    ) AS t(Title, Platform, Key_Value)
-)
-INSERT INTO Game_Keys (Game_ID, Order_Item_ID, Key_Value, Status)
-SELECT
-    Game_ID,
-    Order_Item_ID,
-    'HSTORE-TEST-SOLD-' || LPAD(num::TEXT, 4, '0'),
-    'Продан'
-FROM sold
-
-UNION ALL
-
-SELECT
-    g.Game_ID,
-    NULL,
-    a.Key_Value,
-    'Доступен'
-FROM available a
-JOIN Games g
-    ON g.Title = a.Title AND g.Platform = a.Platform;
-
 INSERT INTO Suppliers (Company_Name, Phone, Country)
 VALUES
 ('Digital Games Supply', '+7-800-100-00-01', 'Russia'),
@@ -387,7 +347,7 @@ INSERT INTO Deliveries (Supplier_ID, Delivery_Date)
 SELECT
     Supplier_ID,
     TIMESTAMP '2026-03-01 10:00:00' + (Supplier_ID - 1) * INTERVAL '1 day'
-FROM Suppliers;
+FROM Suppliers ORDER BY Supplier_ID;
 
 WITH delivery_data AS (
     SELECT
@@ -424,7 +384,45 @@ INSERT INTO Delivery_Items (Delivery_ID, Game_ID, Quantity)
 SELECT d.Delivery_ID, g.Game_ID, v.Quantity
 FROM game_data v
 JOIN delivery_data d ON d.num = v.num
-JOIN Games g ON g.Title = v.Title AND g.Platform = v.Platform;
+JOIN Games g ON g.Title = v.Title AND g.Platform = v.Platform
+ORDER BY d.Delivery_ID;
+
+-- Остаток до первой мартовской поставки. Это отдельные тестовые данные.
+-- № 2 и 39 уже проданы без мартовской поставки на нужную платформу.
+-- № 5, 14, 29 были в наличии, № 8 нужен для оплаченного заказа.
+-- № 30, 34, 35, 37 заказывали до первой поставки этих версий.
+WITH opening(game_id, quantity) AS (
+    VALUES (2,2), (5,1), (8,1), (14,1), (29,1),
+           (30,1), (34,1), (35,1), (37,1), (39,2)
+),
+stock AS (
+    SELECT game_id, 'OPEN-' || game_id || '-' || n AS code,
+           TIMESTAMP '2026-02-28' AS arrived
+    FROM opening CROSS JOIN LATERAL generate_series(1, quantity) AS n
+    UNION ALL
+    SELECT i.game_id, 'DEL-' || i.delivery_item_id || '-' || n, d.delivery_date
+    FROM delivery_items i JOIN deliveries d USING(delivery_id)
+    CROSS JOIN LATERAL generate_series(1, i.quantity) AS n
+),
+numbered AS (
+    SELECT *, row_number() OVER (PARTITION BY game_id ORDER BY arrived, code) AS seq
+    FROM stock
+),
+issued AS (
+    SELECT i.game_id, i.order_item_id,
+           row_number() OVER (PARTITION BY i.game_id ORDER BY o.created_at, i.order_item_id, n) AS seq
+    FROM order_items i JOIN orders o USING(order_id)
+    CROSS JOIN LATERAL generate_series(1, i.quantity) AS n
+    WHERE o.status = 'Выполнен'
+      AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.order_id
+                  AND p.status = 'Успешно' AND p.amount = o.total_amount)
+)
+-- Каждой выданной копии соответствует один из поступивших ключей.
+INSERT INTO game_keys(game_id, order_item_id, key_value, status)
+SELECT k.game_id, i.order_item_id, 'HSTORE-TEST-' || k.code,
+       CASE WHEN i.order_item_id IS NULL THEN 'Доступен' ELSE 'Продан' END
+FROM numbered k LEFT JOIN issued i USING(game_id, seq)
+ORDER BY k.game_id, k.seq;
 
 INSERT INTO Discounts (Discount_Name, Discount_Percent, Promo_Code, Is_Used)
 VALUES
@@ -460,17 +458,17 @@ FROM (VALUES
     ('The Last of Us Part II Remastered', 'PlayStation', 'Ночная распродажа'),
     ('Resident Evil 4', 'Steam', 'Скидка для новичков'),
     ('Resident Evil Requiem', 'Steam', 'Финальная распродажа'),
-    ('Resident Evil Village', 'PlayStation', 'Скидка на Steam'),
+    ('Resident Evil Village', 'Steam', 'Скидка на Steam'),
     ('Resident Evil 7: Biohazard', 'Steam', 'Новогодняя скидка'),
     ('Black Myth: Wukong', 'Steam', 'Скидка на новинки'),
     ('Marvel''s Spider-Man Remastered', 'Steam', 'Летняя скидка'),
     ('Marvel''s Spider-Man 2', 'PlayStation', 'Скидка на приключения'),
     ('Marvel''s Spider-Man: Miles Morales', 'Steam', 'Скидка постоянным клиентам'),
-    ('Silent Hill 2', 'PlayStation', 'Скидка на экшены'),
+    ('Resident Evil 4', 'PlayStation', 'Скидка на экшены'),
     ('Silent Hill f', 'Steam', 'Скидка на ужасы'),
     ('Pragmata', 'PlayStation', 'Осенняя скидка'),
-    ('Tomb Raider (2013)', 'Steam', 'Скидка на RPG'),
-    ('Rise of the Tomb Raider', 'Steam', 'Скидка на PlayStation'),
+    ('Black Myth: Wukong', 'Steam', 'Скидка на RPG'),
+    ('Rise of the Tomb Raider', 'PlayStation', 'Скидка на PlayStation'),
     ('Shadow of the Tomb Raider', 'PlayStation', 'Скидка недели')
 ) AS v(Title, Platform, Discount_Name)
 JOIN Games g ON g.Title = v.Title AND g.Platform = v.Platform
@@ -501,3 +499,5 @@ FROM (VALUES
     ('Shadow of the Tomb Raider', 'PlayStation', 1999.00, '2026-05-05 16:00:00'::TIMESTAMP)
 ) AS v(Title, Platform, Price, Changed_At)
 JOIN Games g ON g.Title = v.Title AND g.Platform = v.Platform;
+
+COMMIT;

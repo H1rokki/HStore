@@ -141,3 +141,60 @@ CREATE TABLE Game_Price_History (
     Changed_At TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (Game_ID) REFERENCES Games(Game_ID)
 );
+
+-- Проданный ключ нельзя удалить, заменить или снова сделать доступным.
+CREATE FUNCTION protect_sold_key() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    RAISE EXCEPTION 'Ключ уже выдан' USING ERRCODE = '23514';
+END;
+$$;
+
+CREATE TRIGGER keep_sold_key BEFORE UPDATE OR DELETE ON game_keys
+FOR EACH ROW WHEN (OLD.status = 'Продан') EXECUTE FUNCTION protect_sold_key();
+
+-- Заказ, платёж и выдача записываются разными командами.
+-- Проверяем итог при COMMIT, когда готовы все строки операции.
+CREATE FUNCTION check_fulfillment() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM orders o
+        WHERE o.status IN ('Оплачен','Выполнен')
+          AND NOT EXISTS (
+              SELECT 1 FROM payments p
+              WHERE p.order_id = o.order_id AND p.status = 'Успешно'
+                AND p.amount = o.total_amount AND p.payment_date >= o.created_at
+          )
+    ) THEN
+        RAISE EXCEPTION 'Нет полной оплаты заказа' USING ERRCODE = '23514';
+    END IF;
+
+    IF EXISTS (
+        SELECT 1 FROM orders o LEFT JOIN order_items i USING(order_id)
+        WHERE o.status IN ('Оплачен','Выполнен')
+        GROUP BY o.order_id
+        HAVING sum(i.quantity * i.unit_price) IS DISTINCT FROM o.total_amount
+    ) THEN
+        RAISE EXCEPTION 'Сумма заказа не совпадает с позициями' USING ERRCODE = '23514';
+    END IF;
+
+    IF EXISTS (
+        SELECT 1 FROM order_items i JOIN orders o USING(order_id)
+        LEFT JOIN game_keys k USING(order_item_id,game_id)
+        GROUP BY i.order_item_id,o.status
+        HAVING count(k.key_id) <> CASE WHEN o.status='Выполнен' THEN i.quantity ELSE 0 END
+    ) THEN
+        RAISE EXCEPTION 'Выдача не соответствует статусу или количеству копий' USING ERRCODE = '23514';
+    END IF;
+    RETURN NULL;
+END;
+$$;
+
+CREATE CONSTRAINT TRIGGER orders_fulfillment AFTER INSERT OR UPDATE ON orders
+DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION check_fulfillment();
+CREATE CONSTRAINT TRIGGER payment_fulfillment AFTER UPDATE OR DELETE ON payments
+DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION check_fulfillment();
+CREATE CONSTRAINT TRIGGER items_fulfillment AFTER INSERT OR UPDATE OR DELETE ON order_items
+DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION check_fulfillment();
+CREATE CONSTRAINT TRIGGER keys_fulfillment AFTER INSERT OR UPDATE ON game_keys
+DEFERRABLE INITIALLY DEFERRED FOR EACH ROW WHEN (NEW.status='Продан')
+EXECUTE FUNCTION check_fulfillment();

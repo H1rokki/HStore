@@ -64,13 +64,29 @@ h3 {font-size:15px; margin:23px 0 0; padding-bottom:12px; border-bottom:1px soli
 .layout:has(.row :checked) .empty {display:none}
 /* Отмеченные игры появляются в форме. Цена одной копии в рублях. */
 .layout:has([value="1"][name="game"]:checked) .game1 {display:flex; --price:999}
+.layout:has([value="35"][name="game"]:checked) .game35 {display:flex; --price:499}
+.layout:has([value="13"][name="game"]:checked) .game13 {display:flex; --price:1999}
+.layout:has([value="3"][name="game"]:checked) .game3 {display:flex; --price:1499}
+.layout:has([value="37"][name="game"]:checked) .game37 {display:flex; --price:999}
+.layout:has([value="19"][name="game"]:checked) .game19 {display:flex; --price:999}
+.layout:has([value="6"][name="game"]:checked) .game6 {display:flex; --price:2499}
+.layout:has([value="18"][name="game"]:checked) .game18 {display:flex; --price:2499}
+.layout:has([value="27"][name="game"]:checked) .game27 {display:flex; --price:1499}
 .layout:has([value="7"][name="game"]:checked) .game7 {display:flex; --price:2499}
+.layout:has([value="23"][name="game"]:checked) .game23 {display:flex; --price:1999}
+.layout:has([value="40"][name="game"]:checked) .game40 {display:flex; --price:1499}
+.layout:has([value="26"][name="game"]:checked) .game26 {display:flex; --price:3999}
+.layout:has([value="10"][name="game"]:checked) .game10 {display:flex; --price:3499}
+.layout:has([value="30"][name="game"]:checked) .game30 {display:flex; --price:3499}
 .layout:has([value="34"][name="game"]:checked) .game34 {display:flex; --price:3499}
+.layout:has([value="21"][name="game"]:checked) .game21 {display:flex; --price:2999}
+.layout:has([value="12"][name="game"]:checked) .game12 {display:flex; --price:3499}
+.layout:has([value="31"][name="game"]:checked) .game31 {display:flex; --price:2999}
+.layout:has([value="15"][name="game"]:checked) .game15 {display:flex; --price:3499}
+.layout:has([value="5"][name="game"]:checked) .game5 {display:flex; --price:1499}
+.layout:has([value="8"][name="game"]:checked) .game8 {display:flex; --price:3499}
 .layout:has([value="14"][name="game"]:checked) .game14 {display:flex; --price:2999}
 .layout:has([value="29"][name="game"]:checked) .game29 {display:flex; --price:2499}
-.layout:has([value="3"][name="game"]:checked) .game3 {display:flex; --price:1499}
-.layout:has([value="5"][name="game"]:checked) .game5 {display:flex; --price:1499}
-/* В скрытых строках счётчик не увеличивается. */
 .item:has(option[value="1"]:checked) {counter-increment:amount calc(var(--price) * 1)}
 .item:has(option[value="2"]:checked) {counter-increment:amount calc(var(--price) * 2)}
 .item:has(option[value="3"]:checked) {counter-increment:amount calc(var(--price) * 3)}
@@ -89,6 +105,37 @@ h3 {font-size:15px; margin:23px 0 0; padding-bottom:12px; border-bottom:1px soli
 .item:has(option[value="16"]:checked) {counter-increment:amount calc(var(--price) * 16)}
 .item:has(option[value="17"]:checked) {counter-increment:amount calc(var(--price) * 17)}
 .item:has(option[value="18"]:checked) {counter-increment:amount calc(var(--price) * 18)}
+.item:has(option[value="19"]:checked) {counter-increment:amount calc(var(--price) * 19)}
+.item:has(option[value="20"]:checked) {counter-increment:amount calc(var(--price) * 20)}
+.item:has(option[value="21"]:checked) {counter-increment:amount calc(var(--price) * 21)}
+.item:has(option[value="22"]:checked) {counter-increment:amount calc(var(--price) * 22)}
+.item:has(option[value="23"]:checked) {counter-increment:amount calc(var(--price) * 23)}
+.item:has(option[value="24"]:checked) {counter-increment:amount calc(var(--price) * 24)}
+.item:has(option[value="25"]:checked) {counter-increment:amount calc(var(--price) * 25)}
+.item:has(option[value="26"]:checked) {counter-increment:amount calc(var(--price) * 26)}
+.item:has(option[value="27"]:checked) {counter-increment:amount calc(var(--price) * 27)}
+.item:has(option[value="28"]:checked) {counter-increment:amount calc(var(--price) * 28)}
+.item:has(option[value="29"]:checked) {counter-increment:amount calc(var(--price) * 29)}
+.item:has(option[value="30"]:checked) {counter-increment:amount calc(var(--price) * 30)}
+.item:has(option[value="31"]:checked) {counter-increment:amount calc(var(--price) * 31)}
+.item:has(option[value="32"]:checked) {counter-increment:amount calc(var(--price) * 32)}
+.item:has(option[value="33"]:checked) {counter-increment:amount calc(var(--price) * 33)}
+.item:has(option[value="34"]:checked) {counter-increment:amount calc(var(--price) * 34)}
+.item:has(option[value="35"]:checked) {counter-increment:amount calc(var(--price) * 35)}
+.item:has(option[value="36"]:checked) {counter-increment:amount calc(var(--price) * 36)}
+.item:has(option[value="37"]:checked) {counter-increment:amount calc(var(--price) * 37)}
+.item:has(option[value="38"]:checked) {counter-increment:amount calc(var(--price) * 38)}
+.item:has(option[value="39"]:checked) {counter-increment:amount calc(var(--price) * 39)}
+.item:has(option[value="40"]:checked) {counter-increment:amount calc(var(--price) * 40)}
+.item:has(option[value="41"]:checked) {counter-increment:amount calc(var(--price) * 41)}
+.item:has(option[value="42"]:checked) {counter-increment:amount calc(var(--price) * 42)}
+.item:has(option[value="43"]:checked) {counter-increment:amount calc(var(--price) * 43)}
+.item:has(option[value="44"]:checked) {counter-increment:amount calc(var(--price) * 44)}
+.item:has(option[value="45"]:checked) {counter-increment:amount calc(var(--price) * 45)}
+.item:has(option[value="46"]:checked) {counter-increment:amount calc(var(--price) * 46)}
+.item:has(option[value="47"]:checked) {counter-increment:amount calc(var(--price) * 47)}
+.item:has(option[value="48"]:checked) {counter-increment:amount calc(var(--price) * 48)}
+.item:has(option[value="49"]:checked) {counter-increment:amount calc(var(--price) * 49)}
 .total {margin:20px 0; font-size:17px; font-weight:600}
 .total strong,.stats strong {font-size:25px; letter-spacing:-.6px}
 @supports selector(:has(*)) {
@@ -153,3 +200,8 @@ meter::-webkit-meter-optimum-value {background:var(--mint)}
   .tools select,.search {flex:auto; width:100%; max-width:none}
   nav svg {display:none}
 }
+
+@media(min-width:981px) {
+  #order {position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto}
+}
+.item span,.row span {min-width:0; overflow-wrap:anywhere}
